@@ -320,7 +320,7 @@
         <img data-banner alt="" aria-hidden="true">
         <div class="hero-text">
           <h1>🎄 Christmas Gift Tracker</h1>
-          <div class="sub">Every gift, every person, every pound — one calm list. Made by DesklyTools.</div>
+          <div class="sub">Every gift, every person, every dollar — one calm list. Made by DesklyTools.</div>
         </div>
       </header>
       <div class="sample-banner" id="sampleBanner">
@@ -629,7 +629,7 @@ function recipientById(id){ return state.recipients.find(function(x){ return x.i
 
 function emptyState(){
   return {
-    userName:"", currency:"£", theme:"classic", dark:false, simpleMode:false, snow:false,
+    userName:"", currency:"$", theme:"classic", dark:false, simpleMode:false, snow:false,
     totalBudget:400, sample:false,
     recipients:[], gifts:[], ideas:[], stockings:[],
     dinner:{ date:"2026-12-25", time:"18:00", guests:8, dishes:[], party:[] },
@@ -655,7 +655,7 @@ function sampleState(){
     {id:uid(), recipientId:dad, idea:"Leather wallet", category:"Accessories", store:"Amazon", link:"", budget:45, actual:45, status:"wrapped", delivery:"online", address:"", notes:"Brown leather"},
     {id:uid(), recipientId:dad, idea:"Whisky glasses", category:"Home", store:"John Lewis", link:"", budget:30, actual:0, status:"idea", delivery:"in-store", address:"", notes:""},
     {id:uid(), recipientId:aye, idea:"Art set (120 pieces)", category:"Toys", store:"Smyths", link:"", budget:25, actual:25, status:"bought", delivery:"in-store", address:"", notes:""},
-    {id:uid(), recipientId:aye, idea:"Story books bundle", category:"Books", store:"Waterstones", link:"", budget:20, actual:22, status:"wrapped", delivery:"online", address:"", notes:"Over budget by £2 — keep an eye"},
+    {id:uid(), recipientId:aye, idea:"Story books bundle", category:"Books", store:"Waterstones", link:"", budget:20, actual:22, status:"wrapped", delivery:"online", address:"", notes:"Over budget by $2 — keep an eye"},
     {id:uid(), recipientId:bil, idea:"Remote-control car", category:"Toys", store:"Amazon", link:"", budget:30, actual:28, status:"bought", delivery:"online", address:"", notes:"Needs 4 AA batteries"},
     {id:uid(), recipientId:bil, idea:"Football", category:"Sports", store:"Sports Direct", link:"", budget:15, actual:0, status:"idea", delivery:"in-store", address:"", notes:"Size 4"},
     {id:uid(), recipientId:sar, idea:"Tea gift box", category:"Food", store:"Fortnum & Mason", link:"", budget:25, actual:25, status:"sent", delivery:"online", address:"14 Rose Lane, Leeds", notes:"Posted 10 Dec"},
@@ -732,7 +732,7 @@ function ensureDefaults(){
   if(typeof state.dark !== "boolean") state.dark = false;
   if(typeof state.simpleMode !== "boolean") state.simpleMode = false;
   if(typeof state.snow !== "boolean") state.snow = false;
-  if(typeof state.currency !== "string" || !state.currency) state.currency = "£";
+  if(typeof state.currency !== "string" || !state.currency) state.currency = "$";
 }
 function load(){
   try{
@@ -801,7 +801,7 @@ function renderDashboard(){
   $("#greet").textContent = "Hello" + name + "! 🎄";
   var left = num(state.totalBudget) - spentTotal();
   var cd = nextChristmas();
-  $("#dashSub").textContent = "Christmas Day is " + cd.toLocaleDateString("en-GB", {weekday:"long", day:"numeric", month:"long", year:"numeric"}) + " — " + state.gifts.length + " gifts on your list.";
+  $("#dashSub").textContent = "Christmas Day is " + cd.toLocaleDateString("en-US", {weekday:"long", day:"numeric", month:"long", year:"numeric"}) + " — " + state.gifts.length + " gifts on your list.";
   $("#countdown").innerHTML = countdownHtml(cd);
   $("#statBudget").textContent = money(state.totalBudget);
   $("#statSpent").textContent = money(spentTotal());
